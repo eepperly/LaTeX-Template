@@ -7,6 +7,13 @@
   \thm@notefont{}% same as heading font
   \normalfont % body font
 }
+% amsthm ends theorems and proofs with \@endpefalse, so text right after
+% \end{theorem} is always indented, even when only a "%" line separates them.
+% Restore the standard LaTeX behavior: no blank line after the environment
+% continues the paragraph unindented; a blank line starts a new indented one.
+% Must come before the theorem declarations (amsthm \let's \end<env> to this).
+\def\@endtheorem{\endtrivlist}
+\def\endproof{\popQED\endtrivlist}
 \makeatother
 
 \crefname{equation}{}{}
